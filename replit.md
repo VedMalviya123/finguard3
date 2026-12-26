@@ -1,0 +1,1 @@
+Run with `python app.py`. For Render, use build command `pip install -r requirements.txt` and start command `gunicorn app:app`. Set a strong SECRET_KEY and persistent DATABASE_PATH in production. This is an educational prototype; no live market data or connected generative AI is included.

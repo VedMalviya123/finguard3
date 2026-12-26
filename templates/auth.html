@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}{{'Create account' if mode=='register' else 'Sign in'}} · FinGuard AI{% endblock %}{% block content %}
+<div class="auth card"><span class="pill">SECURE FINANCIAL WORKSPACE</span><h1>{{'Create your account' if mode=='register' else 'Welcome back'}}</h1><p class="muted">Your financial learning and money tools in one place.</p>
+<form method="post"><label>Email address</label><input type="email" name="email" required autocomplete="email">
+<label>Password</label><div class="password-wrap"><input type="password" id="password" name="password" required minlength="8" autocomplete="{{'new-password' if mode=='register' else 'current-password'}}"><button class="show-password" type="button" aria-label="Show password" aria-pressed="false" onclick="togglePassword('password',this)">Show</button></div>
+{% if mode=='register' %}<small class="muted">Use at least 8 characters. Avoid reusing an important password.</small>{% endif %}
+<button class="btn full">{{'Create account' if mode=='register' else 'Sign in'}}</button></form>
+<p class="muted">{% if mode=='register' %}Already registered? <a href="{{url_for('login')}}">Sign in</a>{% else %}New here? <a href="{{url_for('register')}}">Create an account</a>{% endif %}</p></div>
+<script>function togglePassword(id,button){const field=document.getElementById(id);const show=field.type==='password';field.type=show?'text':'password';button.textContent=show?'Hide':'Show';button.setAttribute('aria-pressed',String(show));button.setAttribute('aria-label',show?'Hide password':'Show password');}</script>
+{% endblock %}
